@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./src/output.css" rel="stylesheet">
+    <title>FloraDesk - Météo</title>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <header class="flex flex-col md:flex-row justify-between items-center bg-white shadow-sm p-3 mb-4">
+        <a href="index.html" class="mb-2 md:mb-0">
+            <img class="w-32 md:w-40" src="./Img/Logo.png" alt="Logo FloraDesk">
+        </a>
+        <nav class="flex gap-4">
+            <a class="px-2 py-1 text-slate-600 hover:text-emerald-600 transition" href="index.html">Accueil</a>
+            <a class="px-2 py-1 text-emerald-700 font-semibold hover:text-emerald-500 transition" href="Meteo.html">Météo</a>
+            <a class="px-2 py-1 text-slate-600 hover:text-emerald-600 transition" href="Stock.html">Stock</a>
+        </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-3">
+        <section id="info" class="bg-cyan-50 border border-cyan-200 rounded-xl p-5 text-center mb-6 shadow-sm">
+            <img class="w-16 mx-auto mb-2" src="./Img/météo.png" alt="Météo">
+            <h1 class="font-bold text-2xl text-cyan-900">Météo de la pépinière</h1>
+            <p class="text-cyan-700 mt-1">Consultez la météo en temps réel pour adapter l'arrosage de vos plantes.</p>
+        </section>
+
+        <section id="Météo">
+            <div class="flex flex-col sm:flex-row justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-4">
+                <h2 class="font-bold text-lg text-slate-700 mb-2 sm:mb-0">Sélectionnez une ville :</h2>
+                <select id="city-select" class="border border-slate-300 rounded-lg p-2 bg-slate-50 font-semibold text-slate-700 focus:ring-2 focus:ring-emerald-500 w-full sm:w-auto">
+                    <option value="Safi">Safi</option>
+                    <option value="Rabat">Rabat</option>
+                    <option value="Youssoufia">Youssoufia</option>
+                    <option value="Nador">Nador</option>
+                    <option value="Casablanca">Casablanca</option>
+                    <option value="Agadir">Agadir</option>
+                    <option value="Marrakech">Marrakech</option>
+                    <option value="Meknès">Meknès</option>
+                </select>
+            </div>
+
+            <div id="weather-loader" class="hidden text-center text-blue-600 font-bold py-4">Chargement de la météo...</div>
+            <div id="weather-error" class="hidden text-center text-red-600 bg-red-50 p-3 rounded-lg mb-4"></div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-4">
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-4">
+                    <h2 id="current-city" class="font-bold text-3xl text-slate-800">Safi</h2>
+                    <p id="current-temp" class="text-4xl font-light text-emerald-600 mt-2 sm:mt-0">--°C</p>
+                </div>
+
+                <div class="bg-blue-50 text-blue-800 rounded-lg p-3 border border-blue-100">
+                    <p class="font-bold text-sm uppercase mb-1">Conseil d'arrosage :</p>
+                    <p id="weather-advice" class="text-sm">Sélectionnez une ville pour voir le conseil.</p>
+                </div>
+            </div>
+
+            <div id="Idices" class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <article class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col items-center shadow-sm">
+                    <img class="w-10 h-10 mb-2 object-contain" src="./Img/UV_index.png" alt="Icône indice UV">
+                    <p class="text-slate-500 text-xs font-bold uppercase">Indice UV</p>
+                    <span id="uv-index" class="font-bold text-lg text-slate-800 mt-1">--</span>
+                </article>
+                <article class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col items-center shadow-sm">
+                    <img class="w-10 h-10 mb-2 object-contain" src="./Img/vitesse_du_vent.png" alt="Icône vent">
+                    <p class="text-slate-500 text-xs font-bold uppercase">Vent</p>
+                    <span id="wind-speed" class="font-bold text-lg text-slate-800 mt-1">-- km/h</span>
+                </article>
+                <article class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col items-center shadow-sm">
+                    <img class="w-10 h-10 mb-2 object-contain" src="./Img/précipitations.png" alt="Icône précipitations">
+                    <p class="text-slate-500 text-xs font-bold uppercase">Pluie</p>
+                    <span id="precipitation" class="font-bold text-lg text-slate-800 mt-1">-- mm</span>
+                </article>
+                <article class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col items-center shadow-sm">
+                    <img class="w-10 h-10 mb-2 object-contain" src="./Img/humidité.png" alt="Icône humidité">
+                    <p class="text-slate-500 text-xs font-bold uppercase">Humidité</p>
+                    <span id="humidity" class="font-bold text-lg text-slate-800 mt-1">-- %</span>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
