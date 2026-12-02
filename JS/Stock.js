@@ -1,5 +1,5 @@
 import { chargeDonnees } from './api.js';
-import { render_stock } from './affichage.js';
+import { initPagination } from './pagination.js';
 
 const container = document.getElementById("stock-container");
 
@@ -8,10 +8,7 @@ try {
     console.log(data)
 
     if (data.plants.length > 0) {
-        container.textContent = "";
-        data.plants.forEach(plant => {
-            container.innerHTML += render_stock(plant);
-        });
+        initPagination(data.plants);
     } else {
         container.innerHTML = `<div class="col-span-full text-center py-10 bg-white border border-slate-200 rounded-xl">
             <p class="text-slate-500 font-semibold">L'inventaire est vide.</p>

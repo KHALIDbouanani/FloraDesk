@@ -46,10 +46,10 @@ export function render_stock(Arr) {
                         </div>
                     </div>
                     <div class="flex justify-between mt-1.5 items-center bg-slate-50 rounded overflow-hidden border cursor-pointer border-slate-100">
-                        <div class="text-center bg-green-300 p-2 w-1/2">
+                        <div class="text-center bg-green-300 p-2 w-1/2 hover:scale-110">
                             <div class="text-xs text-green-700 uppercase">Modifier</div>
                         </div>
-                        <div class="text-center bg-red-300 p-2 w-1/2">
+                        <div class="text-center bg-red-300 p-2 w-1/2 hover:scale-110">
                             <div class="block text-xs text-red-700 uppercase">Supprimer</div>
                         </div>
                     </div>
