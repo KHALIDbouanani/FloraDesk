@@ -30,10 +30,9 @@ export function render_stock(Arr) {
     return `<article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition duration-200">
                 <img class="w-full h-48 object-cover" src="${Arr.image}" alt="${Arr.name}">
                 <div class="p-4">
-                    <div class="mb-2">
-                         ${badge}
-                    </div>
+                    <div class="mb-2">${badge}</div>
                     <h3 class="font-bold text-lg text-slate-800">${Arr.name}</h3>
+                    <p class="text-sm underline text-slate-700 mb-3">${Arr.scientificName}</p>
                     <p class="text-sm text-slate-500 mb-3">${Arr.category}</p>
                     <div class="flex justify-between items-center bg-slate-50 p-2 rounded border border-slate-100">
                         <div class="text-center w-1/2">
@@ -46,10 +45,10 @@ export function render_stock(Arr) {
                         </div>
                     </div>
                     <div class="flex justify-between mt-1.5 items-center bg-slate-50 rounded overflow-hidden border cursor-pointer border-slate-100">
-                        <div class="text-center bg-green-300 p-2 w-1/2 hover:scale-110">
+                        <div class="btn-modifier text-center bg-green-300 p-2 w-1/2 hover:scale-110" data-id="${Arr.id}">
                             <div class="text-xs text-green-700 uppercase">Modifier</div>
                         </div>
-                        <div class="text-center bg-red-300 p-2 w-1/2 hover:scale-110">
+                        <div class="btn-supprimer text-center bg-red-300 p-2 w-1/2 hover:scale-110" data-id="${Arr.id}">
                             <div class="block text-xs text-red-700 uppercase">Supprimer</div>
                         </div>
                     </div>
