@@ -1,6 +1,7 @@
 import { chargeDonnees } from './api.js';
 import { initPagination } from './pagination.js';
 import { filtres } from './filtrage.js'
+import { sauvegarder, charger } from './localStorage.js'
 
 const container = document.getElementById("stock-container");
 const paginationContainer = document.getElementById('pagination-container');
@@ -19,6 +20,8 @@ const regexUrl = /^https?:\/\/.+\..+$/i;
 let allPlants = []
 
 function refresh() {
+    sauvegarder(allPlants)
+
     let resultat = filtres(allPlants,searchInput.value,filterCategory.value,sortBy.value)
     if (resultat.length == 0) {
         container.innerHTML = `<div class="col-span-full text-center py-10 bg-white border border-slate-200 rounded-xl">
@@ -35,6 +38,13 @@ try {
     const data = await chargeDonnees("./Data/plants.json")
     console.log("plantes chargees :", data.plants.length)
     
+    const sauvegarde = charger()
+
+    if (sauvegarde) {
+        allPlants = sauvegarde
+    } else {
+        allPlants = data.plants
+    }
     if (data.plants.length > 0) {
         allPlants = data.plants
         searchInput.addEventListener("input", refresh)
