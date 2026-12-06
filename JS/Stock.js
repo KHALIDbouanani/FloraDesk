@@ -1,7 +1,7 @@
 import { chargeDonnees } from './api.js';
 import { initPagination } from './pagination.js';
 import { filtres } from './filtrage.js'
-import { sauvegarder, charger } from './localStorage.js'
+import { sauvegarder, charger } from './localstorage.js'
 
 const container = document.getElementById("stock-container");
 const paginationContainer = document.getElementById('pagination-container');
