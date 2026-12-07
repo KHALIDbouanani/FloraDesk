@@ -18,7 +18,7 @@ export function trierPlantes(plants, tri) {
     if (tri == "qty-asc") copie.sort((a, b) => a.quantity - b.quantity);
     if (tri == "qty-desc") copie.sort((a, b) => b.quantity - a.quantity);
 
-    return allPlants
+    return copie
 }
 
 export function filtres(plants, recherche, categorie, tri) {
